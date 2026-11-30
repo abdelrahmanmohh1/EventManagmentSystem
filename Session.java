@@ -1,18 +1,18 @@
 public class Session {
 
-    private int sessionId;
+    private String sessionId;
 
     private String title;
 
-    private int speakerId;
+    private String speakerId;
 
     private String timeSlot;
 
-    private int capacity; 
+    private int capacity;
 
-    public Session(int sessionId, String title,
+    public Session(String sessionId, String title,
 
-                  int speakerId, String timeSlot, int capacity) {
+                   String speakerId, String timeSlot, int capacity) {
 
         this.sessionId = sessionId;
 
@@ -25,7 +25,7 @@ public class Session {
         this.capacity = capacity;
 
     }
-    public int getSessionId() {
+    public String getSessionId() {
 
         return sessionId;
 
@@ -37,7 +37,7 @@ public class Session {
 
     }
 
-    public int getSpeakerId() {
+    public String getSpeakerId() {
 
         return speakerId;
 

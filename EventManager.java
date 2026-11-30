@@ -5,7 +5,7 @@ public class EventManager {
     private ArrayList<Person> people;
     private ArrayList<Registration> registrations;
 
-public EventManager() {
+    public EventManager() {
         this.events = new ArrayList<>();
         this.people = new ArrayList<>();
         this.registrations = new ArrayList<>();
@@ -14,7 +14,7 @@ public EventManager() {
     public ArrayList<Event> getEvents() {
         return events;
     }
- 
+
     public ArrayList<Person> getPeople() {
         return people;
     }
@@ -41,7 +41,7 @@ public EventManager() {
         }
     }
 
-    public boolean addSessionToEvent(int eventId, Session session) {
+    public boolean addSessionToEvent(String eventId, Session session) {
         Event event = findEventById(eventId);
         if (event == null || session == null) {
             return false;
@@ -50,7 +50,7 @@ public EventManager() {
         return true;
     }
 
-    public boolean registerAttendee(int registrationId, int attendeeId, int sessionId) {
+    public boolean registerAttendee(String registrationId, String attendeeId, String sessionId) {
         Person person = findPersonById(attendeeId);
         if (!(person instanceof Attendee)) {
             System.out.println("Attendee not found.");
@@ -88,7 +88,7 @@ public EventManager() {
         }
     }
 
-    public void listSessionsForEvent(int eventId) {
+    public void listSessionsForEvent(String eventId) {
         Event event = findEventById(eventId);
         if (event == null) {
             System.out.println("Event not found.");
@@ -116,7 +116,7 @@ public EventManager() {
         }
     }
 
-    public void listAttendeesInSession(int sessionId) {
+    public void listAttendeesInSession(String sessionId) {
         Session session = findSessionById(sessionId);
         if (session == null) {
             System.out.println("Session not found.");
@@ -127,7 +127,7 @@ public EventManager() {
         boolean found = false;
 
         for (Registration reg : registrations) {
-            if (reg.getSessionId() == sessionId) {
+            if (reg.getSessionId() != null && reg.getSessionId().equals(sessionId)) {
                 Person person = findPersonById(reg.getAttendeeId());
                 if (person != null) {
                     System.out.println("- " + person.getName() + " (ID: " + person.getId() + ")");
@@ -141,7 +141,7 @@ public EventManager() {
         }
     }
 
-    public void printPersonalSchedule(int attendeeId) {
+    public void printPersonalSchedule(String attendeeId) {
         Person person = findPersonById(attendeeId);
         if (!(person instanceof Attendee)) {
             System.out.println("Attendee not found.");
@@ -152,10 +152,10 @@ public EventManager() {
         boolean foundAny = false;
 
         for (Registration reg : registrations) {
-            if (reg.getAttendeeId() == attendeeId) {
+            if (reg.getAttendeeId() != null && reg.getAttendeeId().equals(attendeeId)) {
                 for (Event event : events) {
                     for (Session session : event.getSessions()) {
-                        if (session.getSessionId() == reg.getSessionId()) {
+                        if (session.getSessionId() != null && session.getSessionId().equals(reg.getSessionId())) {
                             System.out.println("- [" + event.getName() + "] "
                                     + session.getTitle()
                                     + " | Time: " + session.getTimeSlot());
@@ -192,7 +192,7 @@ public EventManager() {
         }
     }
 
-    public void printAvailableSessionsForEvent(int eventId) {
+    public void printAvailableSessionsForEvent(String eventId) {
         Event event = findEventById(eventId);
         if (event == null) {
             System.out.println("Event not found.");
@@ -217,28 +217,37 @@ public EventManager() {
         }
     }
 
-    public Event findEventById(int eventId) {
+    public Event findEventById(String eventId) {
+        if (eventId == null) {
+            return null;
+        }
         for (Event event : events) {
-            if (event.getEventId() == eventId) {
+            if (eventId.equals(event.getEventId())) {
                 return event;
             }
         }
         return null;
     }
 
-    public Person findPersonById(int personId) {
+    public Person findPersonById(String personId) {
+        if (personId == null) {
+            return null;
+        }
         for (Person person : people) {
-            if (person.getId() == personId) {
+            if (personId.equals(person.getId())) {
                 return person;
             }
         }
         return null;
     }
 
-    public Session findSessionById(int sessionId) {
+    public Session findSessionById(String sessionId) {
+        if (sessionId == null) {
+            return null;
+        }
         for (Event event : events) {
             for (Session session : event.getSessions()) {
-                if (session.getSessionId() == sessionId) {
+                if (sessionId.equals(session.getSessionId())) {
                     return session;
                 }
             }
@@ -246,22 +255,23 @@ public EventManager() {
         return null;
     }
 
-    public int getRegisteredCount(int sessionId) {
+    public int getRegisteredCount(String sessionId) {
         int count = 0;
         for (Registration reg : registrations) {
-            if (reg.getSessionId() == sessionId) {
+            if (reg.getSessionId() != null && reg.getSessionId().equals(sessionId)) {
                 count++;
             }
         }
         return count;
     }
 
-    private boolean isAlreadyRegistered(int attendeeId, int sessionId) {
+    private boolean isAlreadyRegistered(String attendeeId, String sessionId) {
         for (Registration reg : registrations) {
-            if (reg.getAttendeeId() == attendeeId && reg.getSessionId() == sessionId) {
+            if (reg.getAttendeeId() != null && reg.getAttendeeId().equals(attendeeId)
+                    && reg.getSessionId() != null && reg.getSessionId().equals(sessionId)) {
                 return true;
             }
         }
         return false;
     }
-} 
+}
