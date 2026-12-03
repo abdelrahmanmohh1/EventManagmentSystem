@@ -46,8 +46,7 @@ public class EventManager {
         if (event == null || session == null) {
             return false;
         }
-        event.addSession(session);
-        return true;
+    return event.addSession(session);
     }
 
     public boolean registerAttendee(String registrationId, String attendeeId, String sessionId) {
