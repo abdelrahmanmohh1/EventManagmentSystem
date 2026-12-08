@@ -1,13 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package com.mycompany.eventmanagementsystem;
 
-/**
- *
- * @author i Tech
- */
 public class Speaker extends Person {
 
     public static final String ROLE = "SPEAKER";
@@ -18,8 +9,8 @@ public class Speaker extends Person {
     public Speaker(String speakerId, String name, String email,
                    String bio, String affiliation) {
         super(speakerId, name, email);
-        this.bio = (bio == null) ? "" : checkNoDelimiter(bio.trim(), "Bio");
-        this.affiliation = (affiliation == null) ? "" : checkNoDelimiter(affiliation.trim(), "Affiliation");
+        setBio(bio);
+        setAffiliation(affiliation);
     }
 
     public Speaker(String speakerId, String name, String email) {
