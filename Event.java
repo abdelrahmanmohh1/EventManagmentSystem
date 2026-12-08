@@ -1,3 +1,13 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.eventmanagementsystem;
+
+/**
+ *
+ * @author i Tech
+ */
 import java.util.ArrayList;
 
 public class Event {
@@ -52,7 +62,8 @@ public class Event {
     }
 
     public boolean addSession(Session s) {
-        if (s == null || s.getSessionId() == null) {
+        if (s == null || s.getSessionId() == null
+        || s.getSessionId().trim().isEmpty()) {
             return false;
         }
         for (Session existing : sessions) {
@@ -69,3 +80,6 @@ public class Event {
                "', location='" + location + "', sessionsCount=" + sessions.size() + "}";
     }
 }
+
+
+

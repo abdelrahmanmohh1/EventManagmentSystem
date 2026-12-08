@@ -1,3 +1,13 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.eventmanagementsystem;
+
+/**
+ *
+ * @author i Tech
+ */
 import java.util.ArrayList;
 
 public class EventManager {
@@ -46,7 +56,8 @@ public class EventManager {
         if (event == null || session == null) {
             return false;
         }
-    return event.addSession(session);
+       return event.addSession(session);
+        
     }
 
     public boolean registerAttendee(String registrationId, String attendeeId, String sessionId) {
