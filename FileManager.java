@@ -168,30 +168,70 @@ if (parts.length == 6) {
         }
     }
 }
-}
-//     public void savePerson(EventManager em){
-//         StringBuilder data= new StringBuilder();
-//         for (Person person :em.getPeople()){
-//             if (person instanceof Speaker){
-//             Speaker speaker = (Speaker) person;
-//             data.append("SPEAKER").append(separator)
-//                .append(speaker.getId()).append(separator)
-//                .append(speaker.getName()).append(separator)
-//                .append(speaker.getEmail()).append(separator)
-//                .append(speaker.getBio()).append(separator)
-//                .append(speaker.getAffiliation())
-//                .append("\n");
-//         }else if (person instanceof Attendee){
-//             Attendee attendee = (Attendee) person;
-//
-//            data.append("ATTENDEE").append(separator)
-//                .append(attendee.getId()).append(separator)
-//                .append(attendee.getName()).append(separator)
-//                .append(attendee.getEmail())
-//                .append("\n");
-//        }
-//         }
-//         saveData(personsFile, data.toString());
-//         }
-//     }
 
+public void savePersons(EventManager em) {
+    StringBuilder data = new StringBuilder();
+
+    for (Person person : em.getPeople()) {
+        data.append(person.toFileString()).append("\n");
+    }
+
+    saveData(personsFile, data.toString());
+}
+
+public void saveRegistrations(EventManager em) {
+    StringBuilder data = new StringBuilder();
+
+    for (Registration registration : em.getRegistrations()) {
+        data.append(registration.toFileString()).append("\n");
+    }
+
+    saveData(registrationsFile, data.toString());
+}
+
+public void loadRegistrations(EventManager em) {
+    String data = loadData(registrationsFile);
+
+    String[] lines = data.split("\n");
+
+    for (String line : lines) {
+        if (line.trim().isEmpty()) {
+            continue;
+        }
+
+        try {
+            Registration registration = Registration.fromFileString(line);
+            em.addRegistration(registration);
+
+Session session = em.findSessionById(registration.getSessionId());
+
+if (session != null) {
+    session.addRegistration(registration);
+}
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid registration data: " + line);
+        }
+    }
+}
+
+public void loadPersons(EventManager em) {
+    String data = loadData(personsFile);
+
+    String[] lines = data.split("\n");
+
+    for (String line : lines) {
+        if (line.trim().isEmpty()) {
+            continue;
+        }
+
+        try {
+            Person person = Person.fromFileString(line);
+            em.addPerson(person);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid person data: " + line);
+        }
+    }
+}
+}

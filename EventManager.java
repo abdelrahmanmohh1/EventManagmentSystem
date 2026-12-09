@@ -62,6 +62,12 @@ public class EventManager {
 
     public boolean registerAttendee(String registrationId, String attendeeId, String sessionId) {
         Person person = findPersonById(attendeeId);
+        for (Registration reg : registrations) {
+    if (reg.getRegistrationId().equals(registrationId)) {
+        System.out.println("Registration ID already exists!");
+        return false;
+    }
+}
         if (!(person instanceof Attendee)) {
             System.out.println("Attendee not found.");
             return false;
@@ -84,8 +90,16 @@ public class EventManager {
             return false;
         }
 
-        registrations.add(new Registration(registrationId, attendeeId, sessionId));
-        return true;
+        Registration registration = new Registration(
+    registrationId,
+    attendeeId,
+    sessionId
+);
+
+registrations.add(registration);
+session.addRegistration(registration);
+
+return true;
     }
 
     public void listEvents() {
@@ -112,7 +126,20 @@ public class EventManager {
             System.out.println(session);
         }
     }
+    public void listAllSessions() {
+      boolean found = false;
 
+    for (Event event : events) {
+        for (Session session : event.getSessions()) {
+            System.out.println(session);
+            found = true;
+        }
+    }
+
+    if (!found) {
+        System.out.println("No sessions found.");
+    }
+}
     public void listAttendees() {
         boolean found = false;
         for (Person person : people) {
@@ -238,6 +265,19 @@ public class EventManager {
         }
         return null;
     }
+    public Event findEventByName(String eventName) {
+    if (eventName == null) {
+        return null;
+    }
+
+    for (Event event : events) {
+        if (eventName.equalsIgnoreCase(event.getName())) {
+            return event;
+        }
+    }
+
+    return null;
+}
 
     public Person findPersonById(String personId) {
         if (personId == null) {
@@ -250,7 +290,20 @@ public class EventManager {
         }
         return null;
     }
+public Person findAttendeeByName(String attendeeName) {
+    if (attendeeName == null) {
+        return null;
+    }
 
+    for (Person person : people) {
+        if (person instanceof Attendee &&
+            attendeeName.equalsIgnoreCase(person.getName())) {
+            return person;
+        }
+    }
+
+    return null;
+}
     public Session findSessionById(String sessionId) {
         if (sessionId == null) {
             return null;

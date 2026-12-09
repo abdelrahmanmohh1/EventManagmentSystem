@@ -8,6 +8,7 @@ package com.mycompany.eventmanagementsystem;
  *
  * @author i Tech
  */
+import java.util.ArrayList;
 public class Session {
 
     private String sessionId;
@@ -19,7 +20,9 @@ public class Session {
     private String timeSlot;
 
     private int capacity;
-
+    
+    private ArrayList<Registration> registrations;
+    
     public Session(String sessionId, String title,
 
                    String speakerId, String timeSlot, int capacity) {
@@ -33,7 +36,8 @@ public class Session {
         this.timeSlot = timeSlot;
 
         this.capacity = capacity;
-
+        
+        this.registrations = new ArrayList<>();
     }
     public String getSessionId() {
 
@@ -64,8 +68,21 @@ public class Session {
         return capacity;
 
     }
-    @Override
+    
+public ArrayList<Registration> getRegistrations() {
+    return registrations;
+}
 
+public void addRegistration(Registration registration) {
+    if (registration != null) {
+        registrations.add(registration);
+    }
+}
+
+public int getRegisteredCount() {
+    return registrations.size();
+}
+@Override
     public String toString() {
 
         return "Session ID: " + sessionId
