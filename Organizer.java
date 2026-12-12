@@ -1,3 +1,4 @@
+package com.mycompany.eventmanagementsystem;
 
 public class Organizer extends Person {
 
@@ -34,20 +35,8 @@ public class Organizer extends Person {
     }
 
     @Override
-    public boolean canManageEvents() {
-        return true;
-    }
-
-    @Override
-    public String[] getMenuOptions() {
-        return new String[] {
-            "Create event",
-            "Add session to event",
-            "List events and sessions",
-            "View registrations summary per session",
-            "Manage attendees and speakers",
-            "Logout"
-        };
+    public RoleMenu createMenu(EventManager em, FileManager fm, ConsoleInput io) {
+        return new OrganizerMenu(this, em, fm, io);
     }
 
     @Override

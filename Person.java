@@ -1,3 +1,4 @@
+package com.mycompany.eventmanagementsystem;
 
 public abstract class Person {
 
@@ -7,7 +8,6 @@ public abstract class Person {
     private String name;
     private String email;
 
-
     protected Person(String id, String name, String email) {
         setId(id);
         setName(name);
@@ -15,24 +15,12 @@ public abstract class Person {
     }
 
     public abstract String getRole();
-    
+
     public abstract String getDetails();
-    
+
     public abstract String toFileString();
 
-    public abstract String[] getMenuOptions();
-
-    public boolean canManageEvents() {
-        return false;
-    }
-
-    public void showMenu() {
-        System.out.println("--- " + getRole() + " MENU (" + getName() + ") ---");
-        String[] options = getMenuOptions();
-        for (int i = 0; i < options.length; i++) {
-            System.out.println((i + 1) + ". " + options[i]);
-        }
-    }
+    public abstract RoleMenu createMenu(EventManager em, FileManager fm, ConsoleInput io);
 
     public void displayInfo() {
         System.out.println(this);
@@ -42,7 +30,7 @@ public abstract class Person {
         if (line == null || line.trim().isEmpty()) {
             throw new IllegalArgumentException("Empty person line.");
         }
-     
+
         String[] p = line.split("\\|", -1);
         String type = p[0].trim().toUpperCase();
 
@@ -67,7 +55,6 @@ public abstract class Person {
         }
     }
 
-
     public String getId() {
         return id;
     }
@@ -90,7 +77,7 @@ public abstract class Person {
 
     public void setEmail(String email) {
         String value = requireText(email, "Email");
-      
+
         if (!value.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
             throw new IllegalArgumentException("Invalid email format: " + value);
         }

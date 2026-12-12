@@ -1,28 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.eventmanagementsystem;
 
-/**
- *
- * @author i Tech
- */
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Event {
+
     private String eventId;
     private String name;
     private String date;
     private String location;
-    private ArrayList<Session> sessions;
+    private final ArrayList<Session> sessions = new ArrayList<>();
 
     public Event(String eventId, String name, String date, String location) {
-        this.eventId = eventId;
-        this.name = name;
-        this.date = date;
-        this.location = location;
-        this.sessions = new ArrayList<>();
+        setEventId(eventId);
+        setName(name);
+        setDate(date);
+        setLocation(location);
     }
 
     public String getEventId() {
@@ -30,7 +24,7 @@ public class Event {
     }
 
     public void setEventId(String eventId) {
-        this.eventId = eventId;
+        this.eventId = Validation.requireText(eventId, "Event ID");
     }
 
     public String getName() {
@@ -38,7 +32,7 @@ public class Event {
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name = Validation.requireText(name, "Event name");
     }
 
     public String getDate() {
@@ -46,7 +40,7 @@ public class Event {
     }
 
     public void setDate(String date) {
-        this.date = date;
+        this.date = Validation.requireText(date, "Date");
     }
 
     public String getLocation() {
@@ -54,32 +48,29 @@ public class Event {
     }
 
     public void setLocation(String location) {
-        this.location = location;
+        this.location = Validation.requireText(location, "Location");
     }
 
-    public ArrayList<Session> getSessions() {
-        return sessions;
+    public List<Session> getSessions() {
+        return Collections.unmodifiableList(sessions);
     }
 
-    public boolean addSession(Session s) {
-        if (s == null || s.getSessionId() == null
-        || s.getSessionId().trim().isEmpty()) {
+    public boolean addSession(Session session) {
+        if (session == null) {
             return false;
         }
         for (Session existing : sessions) {
-            if (existing.getSessionId().equalsIgnoreCase(s.getSessionId())) {
+            if (existing.getSessionId().equalsIgnoreCase(session.getSessionId())) {
                 return false;
             }
         }
-        sessions.add(s);
+        sessions.add(session);
         return true;
     }
 
+    @Override
     public String toString() {
-        return "Event{eventId='" + eventId + "', name='" + name + "', date='" + date +
-               "', location='" + location + "', sessionsCount=" + sessions.size() + "}";
+        return "Event{eventId='" + eventId + "', name='" + name + "', date='" + date
+                + "', location='" + location + "', sessionsCount=" + sessions.size() + "}";
     }
 }
-
-
-

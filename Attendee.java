@@ -1,3 +1,4 @@
+package com.mycompany.eventmanagementsystem;
 
 public class Attendee extends Person {
 
@@ -18,14 +19,8 @@ public class Attendee extends Person {
     }
 
     @Override
-    public String[] getMenuOptions() {
-        return new String[] {
-            "Browse events and sessions",
-            "Register for a session",
-            "View my schedule",
-            "View available sessions",
-            "Logout"
-        };
+    public RoleMenu createMenu(EventManager em, FileManager fm, ConsoleInput io) {
+        return new AttendeeMenu(this, em, fm, io);
     }
 
     @Override

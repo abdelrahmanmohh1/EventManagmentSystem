@@ -1,3 +1,4 @@
+package com.mycompany.eventmanagementsystem;
 
 public class Speaker extends Person {
 
@@ -46,12 +47,8 @@ public class Speaker extends Person {
     }
 
     @Override
-    public String[] getMenuOptions() {
-        return new String[] {
-            "View my sessions",
-            "View attendee count per session",
-            "Logout"
-        };
+    public RoleMenu createMenu(EventManager em, FileManager fm, ConsoleInput io) {
+        return new SpeakerMenu(this, em, fm, io);
     }
 
     @Override
