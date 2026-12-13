@@ -11,8 +11,8 @@ public class ConsoleInput {
         this.onClose = onClose;
     }
 
-    public String readLine(String prompt) {
-        System.out.print(prompt); // display the prompt (the question or message) on the screen for ex enetr your id
+    public String readLine(String prompt) { //ConsoleUI calls readLine() It passes Enter your ID as an argument Inside readLine()the parameter prompt receives that text
+        System.out.print(prompt); // display the prompt (the question or message) on the screen for ex Enter your ID
         if (!in.hasNextLine()) {
             onClose.run();
             System.out.println("\nInput closed. Data saved. Goodbye!");
