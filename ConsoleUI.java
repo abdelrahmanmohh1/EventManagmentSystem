@@ -2,24 +2,25 @@ package com.mycompany.eventmanagementsystem;
 
 public class ConsoleUI {
 
-    private final EventManager em;
-    private final FileManager fm;
-    private final ConsoleInput io;
+    private final EventManager em; //em for managing data
+    private final FileManager fm; //fm for storing and reading data
+    private final ConsoleInput io; //for reading user input
 
     public ConsoleUI(EventManager em, FileManager fm) {
-        this.em = em;
-        this.fm = fm;
-        this.io = new ConsoleInput(() -> fm.saveAll(em));
+        this.em = em; // this.em is the variable of the class em on the other side is the parameter we reciced from main
+        this.fm = fm;      // store the recived objects in variables to be used later in other methods
+        this.io = new ConsoleInput(() -> fm.saveAll(em)); //we created a new consoleinput object and assigned it to this.io
+        // the lambda expression tells consoleinput to save all project data using file manager when the input is closed which is excuted later when onClose.run()is called
     }
 
     public void run() {
-        ensureDefaultOrganizer();
-        while (true) {
+        ensureDefaultOrganizer();  //calls the method to make sure there is a default organizer the method's implementation is in this file
+        while (true) { 
             System.out.println("\n=== Event Management System ===");
-            System.out.println("1. Login");
+            System.out.println("1. Login");                              //user's menu
             System.out.println("2. Sign up as attendee");
             System.out.println("3. Exit");
-            int choice = io.readInt("Enter your choice: ");
+            int choice = io.readInt("Enter your choice: "); //takes the user's integer input
             try {
                 if (choice == 1) {
                     login();
