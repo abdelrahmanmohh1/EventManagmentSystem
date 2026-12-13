@@ -44,6 +44,8 @@ public class EventManager {
         return true;
     }
 
+    // validates ID uniqueness, attendee/session existence, capacity, and time clashes.
+    // returns null if valid, or an error message explaining why registration failed.
     public String tryRegister(String registrationId, String attendeeId, String sessionId) {
         for (Registration r : registrations) {
             if (r.getRegistrationId().equalsIgnoreCase(registrationId)) {
@@ -63,6 +65,7 @@ public class EventManager {
         }
 
         Registration reg = new Registration(registrationId, attendeeId, sessionId);
+        // store in both the global list and the session so counts and lookups stay in sync
         registrations.add(reg);
         session.addRegistration(reg);
         return null;
@@ -77,7 +80,8 @@ public class EventManager {
     public String nextRegistrationId() {
         int max = 0;
         for (Registration r : registrations) {
-            if (r.getRegistrationId().matches("(?i)R\\d+")) {
+          
+            if (r.getRegistrationId().matches("(?i)R\\d+")) {   // match IDs formatted like R12 (case-insensitive), extract the number and track the highest
                 max = Math.max(max, Integer.parseInt(r.getRegistrationId().substring(1)));
             }
         }
@@ -104,11 +108,13 @@ public class EventManager {
         return null;
     }
 
-    private String slotKey(Session s) {
+  
+    private String slotKey(Session s) {   // combine the parent event's date and session time slot into a normalized key
         Event e = findEventOfSession(s.getSessionId());
         return ((e == null ? "" : e.getDate()) + "#" + s.getTimeSlot()).toLowerCase();
     }
 
+    // Check if the attendee is already booked in a different session at the exact same date and time
     public Session findConflict(String attendeeId, Session target) {
         String key = slotKey(target);
         for (Session other : getSessionsOfAttendee(attendeeId)) {
@@ -275,7 +281,7 @@ public class EventManager {
         return null;
     }
 
-    public Person findPersonByName(String name, Class<? extends Person> type) {
+    public Person findPersonByName(String name, Class<? extends Person> type) {    // uses Class<? extends Person> to filter by subclass (attendee or speaker) in one shared method
         if (name == null) return null;
         for (Person person : people) {
             if (type.isInstance(person) && name.equalsIgnoreCase(person.getName())) return person;
@@ -315,6 +321,7 @@ public class EventManager {
         if (findSessionById(session.getSessionId()) != null) return "Session ID already exists!";
         if (!(findPersonById(session.getSpeakerId()) instanceof Speaker)) return "Speaker not found!";
 
+        // Check all sessions happening on the same date and time slot for double-booked speakers or venues
         for (Event other : events) {
             boolean sameDay = other.getDate().equalsIgnoreCase(event.getDate());
             if (!sameDay) continue;
@@ -372,8 +379,7 @@ public class EventManager {
         }
         if (!any) System.out.println("No sessions yet.");
     }
-
-    public ArrayList<Session> getSessionsByPopularity(String eventId) {
+    public ArrayList<Session> getSessionsByPopularity(String eventId) {   // copy into a new list before sorting descending so the events original session order stays unchanged
         ArrayList<Session> list = new ArrayList<>();
         Event event = findEventById(eventId);
         if (event != null) {
@@ -393,9 +399,13 @@ public class EventManager {
         return list;
     }
 
-    public int getTotalAttendeesAcrossEvents() {
+   
+    public int getTotalAttendeesAcrossEvents() {   // use a HashSet to count unique attendees even if one person registered for multiple sessions
         java.util.HashSet<String> ids = new java.util.HashSet<>();
         for (Registration reg : registrations) ids.add(reg.getAttendeeId());
         return ids.size();
     }
 }
+
+
+    
