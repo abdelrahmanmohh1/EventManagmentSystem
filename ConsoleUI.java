@@ -26,21 +26,22 @@ public class ConsoleUI {
                     login();
                 } else if (choice == 2) {
                     signUp();
-                } else if (choice == 3) {
-                    fm.saveAll(em);
-                    System.out.println("Goodbye!");
+                } else if (choice == 3) { 
+                    fm.saveAll(em); //saves all current data to the files
+                    System.out.println("Goodbye!");        
                     return;
                 } else {
                     System.out.println("Invalid choice!");
                 }
-            } catch (IllegalArgumentException e) {
-                System.out.println("Error: " + e.getMessage());
+            } catch (IllegalArgumentException e) {               //try and catch are exception handlers so that the program doesn't crash when provided with an invalid input
+                System.out.println("Error: " + e.getMessage());  //catch if any invalid argument is provided and get the error message(linked to validation.js)
+                
             }
         }
     }
 
     private void ensureDefaultOrganizer() {
-        for (Person p : em.getPeople()) {
+        for (Person p : em.getPeople()) { //this is a for each loop
             if (p instanceof Organizer) {
                 return;
             }
