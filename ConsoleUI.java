@@ -71,7 +71,7 @@ public class ConsoleUI {
             return;
         }
         em.addPerson(new Attendee(id, io.readLine("Name: "), io.readLine("Email: "))); //if id does not exist add a new peron with the new id
-        fm.saveAll(em); // save the data
-        System.out.println("Account created. You can now log in with ID " + id);
+        fm.saveAll(em); // save the data  added to event manager and saved to files
+        System.out.println("Account created. You can now log in with ID " + id); //created a new attendee account
     }
 }
