@@ -22,11 +22,11 @@ public class ConsoleInput {
     }                                //return Sends the resulting String back to whichever method called readLine()
 
     public int readInt(String prompt) {
-        while (true) {
+        while (true) {  // keep asking the user for input until a valid integer is entered
             try {
-                return Integer.parseInt(readLine(prompt));
+                return Integer.parseInt(readLine(prompt)); //parseInt() turns string input and converts it into int and return it
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a number.");
+                System.out.println("Please enter a number."); // if the input cannot be converted into an integer display and error message and ask the user again
             }
         }
     }
