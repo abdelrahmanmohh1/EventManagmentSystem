@@ -41,18 +41,20 @@ public class ConsoleUI {
     }
 
     private void ensureDefaultOrganizer() {
-        for (Person p : em.getPeople()) { //this is a for each loop
-            if (p instanceof Organizer) {
+        for (Person p : em.getPeople()) { //this is a for each loop whih means go through every person stored in the EventManager's people list
+                                         // getPeople() is a method in the EventManager class its job is to return the list of all people registered in the system.
+            
+            if (p instanceof Organizer) { //if an organizer already exists exit the method(return)
                 return;
             }
         }
-        em.addPerson(new Organizer("ORG1", "Admin", "admin@event.com", "Management"));
-        fm.saveAll(em);
+        em.addPerson(new Organizer("ORG1", "Admin", "admin@event.com", "Management")); //if organizer does not exist create object of type oragnizer
+        fm.saveAll(em); //saves updated data
         System.out.println("(First run) Default organizer created. Log in with ID: ORG1");
     }
 
     private void login() {
-        Person p = em.findPersonById(io.readLine("Enter your ID: "));
+        Person p = em.findPersonById(io.readLine("Enter your ID: ")); //findPersonById takes the id from the user and looks for it in the people list
         if (p == null) {
             System.out.println("No user with this ID.");
             return;
