@@ -64,14 +64,14 @@ public class ConsoleUI {
     }                                   //.run() tells the newly created menu to start working
                                         //this line is an example of polymorphism in our project
 
-    private void signUp() {
-        String id = io.readLine("Choose an ID: ");
-        if (em.findPersonById(id) != null) {
+    private void signUp() {  //signup is available for attendee only
+        String id = io.readLine("Choose an ID: "); 
+        if (em.findPersonById(id) != null) { //if id is found in people list(of eventmanager) display a message that id already exists and return to main menu
             System.out.println("This ID already exists!");
             return;
         }
-        em.addPerson(new Attendee(id, io.readLine("Name: "), io.readLine("Email: ")));
-        fm.saveAll(em);
+        em.addPerson(new Attendee(id, io.readLine("Name: "), io.readLine("Email: "))); //if id does not exist add a new peron with the new id
+        fm.saveAll(em); // save the data
         System.out.println("Account created. You can now log in with ID " + id);
     }
 }
