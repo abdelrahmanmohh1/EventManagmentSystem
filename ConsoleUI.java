@@ -62,6 +62,7 @@ public class ConsoleUI {
         p.createMenu(em, fm, io).run(); //create the appropriate menu for the person whe logged in then run that menu
                                         //createMenu() is declared in Person.java as an abstract method and the actual implementation is in Attendee.java,Speaker.java and Oraginzer.java
     }                                   //.run() tells the newly created menu to start working
+                                        //this line is an example of polymorphism in our project
 
     private void signUp() {
         String id = io.readLine("Choose an ID: ");
