@@ -13,13 +13,13 @@ public class ConsoleInput {
 
     public String readLine(String prompt) { //ConsoleUI calls readLine() It passes Enter your ID as an argument Inside readLine()the parameter prompt receives that text
         System.out.print(prompt); // display the prompt (the question or message) on the screen for ex Enter your ID
-        if (!in.hasNextLine()) {
-            onClose.run();
+        if (!in.hasNextLine()) { //if there is no more input available excute the code inside the curly brackets
+            onClose.run();//execute the instruction stored inside onClose in our project this means saving all the input data into the files
             System.out.println("\nInput closed. Data saved. Goodbye!");
-            System.exit(0);
+            System.exit(0); //tells java to stop the application 0 means the program excuted normally without any errors
         }
-        return in.nextLine().trim();
-    }
+        return in.nextLine().trim(); //reads the entire line entered by the user trim() removes uneccessary spaces from the begining and end
+    }                                //return Sends the resulting String back to whichever method called readLine()
 
     public int readInt(String prompt) {
         while (true) {
