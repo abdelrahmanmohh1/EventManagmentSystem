@@ -54,13 +54,14 @@ public class ConsoleUI {
     }
 
     private void login() {
-        Person p = em.findPersonById(io.readLine("Enter your ID: ")); //findPersonById takes the id from the user and looks for it in the people list
-        if (p == null) {
-            System.out.println("No user with this ID.");
+        Person p = em.findPersonById(io.readLine("Enter your ID: ")); //findPersonById takes the id from the user and looks for it in the people list in eventmanager
+        if (p == null) { //if a person with this id is not found display a message and return to main menu
+            System.out.println("No user with this ID."); 
             return;
         }
-        p.createMenu(em, fm, io).run();
-    }
+        p.createMenu(em, fm, io).run(); //create the appropriate menu for the person whe logged in then run that menu
+                                        //createMenu() is declared in Person.java as an abstract method and the actual implementation is in Attendee.java,Speaker.java and Oraginzer.java
+    }                                   //.run() tells the newly created menu to start working
 
     private void signUp() {
         String id = io.readLine("Choose an ID: ");
