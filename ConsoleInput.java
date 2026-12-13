@@ -4,15 +4,15 @@ import java.util.Scanner;
 
 public class ConsoleInput {
 
-    private final Scanner in = new Scanner(System.in);
-    private final Runnable onClose;
+    private final Scanner in = new Scanner(System.in); // we created a scanner object
+    private final Runnable onClose; //runnable is a built in java functional interface that represents an action that can be executed later we use it to store a callback that saves all project data when the input is closed
 
-    public ConsoleInput(Runnable onClose) {
+    public ConsoleInput(Runnable onClose) { //constructor 
         this.onClose = onClose;
     }
 
     public String readLine(String prompt) {
-        System.out.print(prompt);
+        System.out.print(prompt); // display the prompt (the question or message) on the screen for ex enetr your id
         if (!in.hasNextLine()) {
             onClose.run();
             System.out.println("\nInput closed. Data saved. Goodbye!");
