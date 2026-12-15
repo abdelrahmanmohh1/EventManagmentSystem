@@ -3,7 +3,7 @@ package com.mycompany.eventmanagementsystem;
 public abstract class RoleMenu {
 
     protected final Person user;
-    protected final EventManager em;
+    protected final EventManager em; // we used protected not private so that the subclasses that inherit from this class can access these attributes directly
     protected final FileManager fm;
     protected final ConsoleInput io;
 
@@ -14,9 +14,9 @@ public abstract class RoleMenu {
         this.io = io;
     }
 
-    protected abstract String[] options();
+    protected abstract String[] options();    //an abstract method meaning that each menu should handle the options shown to the user
 
-    protected abstract void handle(int choice);
+    protected abstract void handle(int choice); //an abstract method of what will happen when the user picks a certain choice
 
     public final void run() {
         int logout = options().length;
