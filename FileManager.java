@@ -74,7 +74,7 @@ public class FileManager {
         }
         write(REGISTRATIONS_FILE, data.toString());  // Writes all collected data into registrations.txt.
 }
-    }
+    
 
     public void loadPersons(EventManager em) { // Loads all people from persons.txt into EventManager.
         for (String line : readLines(PERSONS_FILE)) {  // Reads each line from the file separately.
@@ -146,7 +146,7 @@ public class FileManager {
             System.out.println("Error Saving Data: " + e.getMessage());  // Handles errors that occur while saving data.
     }
         }
-    }
+    
 
     private List<String> readLines(String fileName) { // Reads all non-empty lines from the specified file.
         List<String> lines = new ArrayList<>(); // Creates a list to store the file lines.
