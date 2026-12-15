@@ -19,38 +19,38 @@ public abstract class RoleMenu {
     protected abstract void handle(int choice); //an abstract method of what will happen when the user picks a certain choice
 
     public final void run() {
-        int logout = options().length;
-        while (true) {
+        int logout = options().length; //we consider log out to be the last option
+        while (true) { //infinite loop until user logs out
             System.out.println("\n--- " + user.getRole() + " MENU (" + user.getName() + ") ---");
-            String[] opts = options();
-            for (int i = 0; i < opts.length; i++) {
-                System.out.println((i + 1) + ". " + opts[i]);
+            String[] opts = options(); //gives us the menu of the current child class infinte amount of times until user logs out
+            for (int i = 0; i < opts.length; i++) { //displays the options with numbers
+                System.out.println((i + 1) + ". " + opts[i]); 
             }
-            int choice = io.readInt("Choice: ");
-            if (choice == logout) {
+            int choice = io.readInt("Choice: "); //console input reads the choice of user
+            if (choice == logout) { //exits role menu and return back to main menu
                 return;
             }
-            if (choice < 1 || choice > logout) {
+            if (choice < 1 || choice > logout) { //if the user chooses a wrong number 
                 System.out.println("Invalid choice!");
-                continue;
+                continue; //displays the rolemenu again
             }
             try {
-                handle(choice);
-                fm.saveAll(em);
-            } catch (IllegalArgumentException e) {
+                handle(choice); // handles the choice operations
+                fm.saveAll(em); //saves data
+            } catch (IllegalArgumentException e) { //catch illegal argument to catch any errors and display an error message
                 System.out.println("Error: " + e.getMessage());
             }
         }
     }
 
-    protected void registerFlow(String attendeeId) {
+    protected void registerFlow(String attendeeId) { //this registeration method is shared among the menus
         String sessionId = io.readLine("Session ID: ");
         String regId = em.nextRegistrationId();
         String error = em.tryRegister(regId, attendeeId, sessionId);
         System.out.println(error == null ? "Registration successful! (ID: " + regId + ")" : error);
     }
 
-    protected void searchPerson(Class<? extends Person> type, String label) {
+    protected void searchPerson(Class<? extends Person> type, String label) { //allows us to search for a person by id and name
         System.out.println("1. Search by ID\n2. Search by name");
         int c = io.readInt("Choice: ");
         Person found = null;
