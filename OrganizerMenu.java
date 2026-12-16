@@ -108,7 +108,7 @@ public class OrganizerMenu extends RoleMenu {
                 io.readLine("Speaker bio: "), io.readLine("Speaker affiliation: ")));
         System.out.println("Speaker added successfully!");
     }
-
+// allows the organizer to either list all people of a specific type or search for one
     private void listOrSearch(Class<? extends Person> type, String label) {
         System.out.println("1. List all\n2. Search");
         int c = io.readInt("Choice: ");
@@ -120,7 +120,7 @@ public class OrganizerMenu extends RoleMenu {
             System.out.println("Invalid choice!");
         }
     }
-
+// displays the different reports available to the organizer
     private void reportsMenu() {
         System.out.println("1. Full sessions\n2. Available sessions of an event\n"
                 + "3. Most popular sessions of an event\n4. Speaker's sessions with attendee counts\n"
