@@ -59,31 +59,34 @@ public class Registration {
 
     private static String requireText(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
-            throw new IllegalArgumentException(fieldName + " cannot be empty.");
+            throw new IllegalArgumentException(fieldName + " cannot be empty."); //This is a helper method that checks whether a value is valid before storing it is used by all three setters
+
         }
         if (value.contains("|")) {
-            throw new IllegalArgumentException(fieldName + " cannot contain the '|' character.");
+            throw new IllegalArgumentException(fieldName + " cannot contain the '|' character."); //we do this prevent the | because this would make split work incorrectly
         }
-        return value.trim();
+        return value.trim(); //removes white space from beginning and end
     }
+    //these methods are inherted from a java class called object
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o) { //equals default implementation is to check wether two objects have the same refrence
+        
         if (this == o) {
-            return true;
+            return true;        //we did a method override where we are basically saying that any two objects with the same registeration id are equal to each other
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (o == null || getClass() != o.getClass()) { //if the two objects are not in registeration class return false (this is the first obj and o is the sec obj so if the sec obj=null return false
             return false;
         }
-        return registrationId.equalsIgnoreCase(((Registration) o).registrationId);
+        return registrationId.equalsIgnoreCase(((Registration) o).registrationId); //casting
     }
 
-    @Override
+    @Override //if two objects are equal according to equals method they must have the same hashcode
     public int hashCode() {
-        return registrationId.toLowerCase().hashCode();
+        return registrationId.toLowerCase().hashCode(); //this is to make sure that the objects that we consider equal by equals method have the same hashcode
     }
 
-    @Override
+    @Override //java object class already has a tostring method but it doesnt display objects data in the best way this why we override it and do this
     public String toString() {
         return "Registration{registrationId='" + registrationId + "', attendeeId='" + attendeeId
                 + "', sessionId='" + sessionId + "'}";
