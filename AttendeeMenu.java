@@ -5,7 +5,7 @@ public class AttendeeMenu extends RoleMenu {
     public AttendeeMenu(Attendee me, EventManager em, FileManager fm, ConsoleInput io) {
         super(me, em, fm, io);
     }
-
+// returns the options that will be displayed to the attendee
     @Override
     protected String[] options() {
         return new String[] {
@@ -17,7 +17,7 @@ public class AttendeeMenu extends RoleMenu {
             "Logout"
         };
     }
-
+ // executes the operation selected by the attendee.
     @Override
     protected void handle(int choice) {
         switch (choice) {
