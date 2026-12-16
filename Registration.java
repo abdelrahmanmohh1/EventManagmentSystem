@@ -92,3 +92,4 @@ public class Registration {
                 + "', sessionId='" + sessionId + "'}";
     }
 }
+//in the end two objects cant have the same reg id the eventmanager has validation rules against this equals only compares
