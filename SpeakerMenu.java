@@ -7,7 +7,7 @@ public class SpeakerMenu extends RoleMenu {
     public SpeakerMenu(Speaker me, EventManager em, FileManager fm, ConsoleInput io) {
         super(me, em, fm, io);
     }
-
+ // returns the options displayed to the speaker
     @Override
     protected String[] options() {
         return new String[] {
@@ -16,7 +16,7 @@ public class SpeakerMenu extends RoleMenu {
             "Logout"
         };
     }
-
+ // executes the operation selected by the speaker
     @Override
     protected void handle(int choice) {
         List<Session> mine = em.getSessionsOfSpeaker(user.getId());
