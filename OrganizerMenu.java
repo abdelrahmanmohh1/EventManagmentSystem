@@ -1,13 +1,13 @@
 package com.mycompany.eventmanagementsystem;
 
 import java.util.List;
-
+//organizer menu inherits from rolemenu
 public class OrganizerMenu extends RoleMenu {
 
     public OrganizerMenu(Organizer me, EventManager em, FileManager fm, ConsoleInput io) {
         super(me, em, fm, io);
     }
-
+ // returns the options that will be displayed in the organizer menu
     @Override
     protected String[] options() {
         return new String[] {
@@ -25,7 +25,8 @@ public class OrganizerMenu extends RoleMenu {
             "Logout"
         };
     }
-
+// handles the organizer's selected menu option
+     // each case calls a method to perform the selected operation
     @Override
     protected void handle(int choice) {
         switch (choice) {
@@ -43,10 +44,10 @@ public class OrganizerMenu extends RoleMenu {
             default: System.out.println("Invalid choice!");
         }
     }
-
+// Create an Event object and add it to EventManager.
     private void createEvent() {
         String id = io.readLine("Event ID: ");
-        if (em.findEventById(id) != null) {
+        if (em.findEventById(id) != null) {  // checks whether another event already uses this id
             System.out.println("Event ID already exists!");
             return;
         }
@@ -56,7 +57,7 @@ public class OrganizerMenu extends RoleMenu {
         System.out.println("Event added successfully!");
     }
 
-    private void addSession() {
+    private void addSession() { // collects session information and adds the session to an existing event
         String eventId = io.readLine("Event ID: ");
         String sessionId = io.readLine("Session ID: ");
         String title = io.readLine("Session title: ");
@@ -71,7 +72,7 @@ public class OrganizerMenu extends RoleMenu {
         String error = em.tryAddSession(eventId, session);
         System.out.println(error == null ? "Session added successfully!" : error);
     }
-
+ // allows the organizer to search for an event using its id or name.
     private void searchEvent() {
         System.out.println("1. Search by ID\n2. Search by name");
         int c = io.readInt("Choice: ");
@@ -86,7 +87,7 @@ public class OrganizerMenu extends RoleMenu {
         }
         System.out.println(found != null ? found.toString() : "Event not found.");
     }
-
+ // creates a new attendee and adds them to the system
     private void addAttendee() {
         String id = io.readLine("Attendee ID: ");
         if (em.findPersonById(id) != null) {
@@ -96,7 +97,7 @@ public class OrganizerMenu extends RoleMenu {
         em.addPerson(new Attendee(id, io.readLine("Attendee name: "), io.readLine("Attendee email: ")));
         System.out.println("Attendee added successfully! They can log in with ID " + id);
     }
-
+ // creates a new Speaker and adds them to the system
     private void addSpeaker() {
         String id = io.readLine("Speaker ID: ");
         if (em.findPersonById(id) != null) {
